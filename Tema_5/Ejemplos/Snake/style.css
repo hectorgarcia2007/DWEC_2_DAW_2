@@ -1,11 +1,11 @@
 #snake {
   position: absolute;
-  width: 1vw;
-  height: 1vh;
+  width: 3vw;
+  height: 3vh;
 }
 
-#fruta {
+#kefir {
   position: absolute;
-  width: 1vw;
-  height: 1vh;
+  width: 3vw;
+  height: 3vh;
 }

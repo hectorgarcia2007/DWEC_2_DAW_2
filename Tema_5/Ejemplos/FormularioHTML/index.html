@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script type="module" src="main.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <form action="" method="get" autocomplete="on">
+        <label for="name">Nombre:</label>
+        <input type="text" autocomplete="cc-given-name" id="name" />
+        <label for="apellidos">Apellidos:</label>
+        <input type="text" autocomplete="cc-family-name" id="apellidos" />
+        <label for="telefono">Telefono:</label>
+        <input type="tel" autocomplete="tel" id="telefono" pattern="[0-9]{9}" />
+        <label for="email">Email:</label>
+        <input type="email" autocomplete="email" id="email" minlength="4" />
+        <label for="passwd">Contraseña:</label>
+        <input type="password" required id="passwd" minlength="8" />
+        <label for="dni">DNI:</label>
+        <input type="text" required id="dni" pattern="[0-9]{8}[A-Z]" />
+
+        <input type="submit" value="Enviar" />
+      </form>
+    </main>
+  </body>
+</html>
