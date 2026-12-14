@@ -9,7 +9,7 @@ function comprobar(event) {
     for (let index = 0; index < arraySpans.length; index++) {
       const element = arraySpans[index];
       if (element.textContent === event.target.value) {
-        element.remove();
+        element.textContent = "";
         let numeroContador = Number.parseInt(
           document.getElementById("idPuntos").textContent,
         );
@@ -28,11 +28,9 @@ function moverElementoRandom(elementoMover) {
   elementoMover.style = `top:${height}vh;left:${width}vw;`;
 }
 
+let contador = 3;
+
 function moveElementoDown(elemento) {
-  if (elemento.style.length === 0) {
-    elemento.style = `TOP:5vh;`;
-    return;
-  }
   let currentHeight = Number.parseInt(
     elemento.style.top.substring(0, elemento.style.top.length - 2),
   );
@@ -44,9 +42,7 @@ function moveElementoDown(elemento) {
   currentHeight += 5;
   if (currentHeight >= MAX_HEIGHT) {
     elemento.remove();
-    let contador = Number.parseInt(
-      document.getElementById("idVidas").textContent,
-    );
+    contador = Number.parseInt(document.getElementById("idVidas").textContent);
     contador--;
     document.getElementById("idVidas").textContent = contador;
     if (contador === 0) {
@@ -55,37 +51,49 @@ function moveElementoDown(elemento) {
     return false;
   }
   elemento.style = `top:${currentHeight}vh;left:${currentWidth}vw;`;
+  return true;
 }
 
 function createRandomText() {
   let wordLength = Math.round(Math.random() * 8 + 1);
   let newWord = "";
   for (let index = 0; index < wordLength; index++) {
-    newWord += ABECEDARIO[Math.round(Math.random() * ABECEDARIO.length)];
+    newWord += ABECEDARIO[Math.round(Math.random() * ABECEDARIO.length - 1)];
   }
   return newWord;
 }
 
-setInterval(() => {
+const intervalCreacion = setInterval(() => {
+  if (contador <= 0) {
+    limpiarSpans();
+    clearInterval(intervalCreacion);
+  }
   let newSpan = document.createElement("span");
   newSpan.textContent = createRandomText();
   moverElementoRandom(newSpan);
   document.getElementsByTagName("main")[0].append(newSpan);
-  setInterval(() => {
-    if (puedeContinuar(newSpan)) {
-      moveElementoDown(newSpan);
+  const interval = setInterval(() => {
+    if (!completado(newSpan)) {
+      if (!moveElementoDown(newSpan)) {
+        clearInterval(interval);
+      }
     }
   }, TIMER);
 }, TIMER);
 
-function puedeContinuar(elemento) {
-  let currentHeight = Number.parseInt(
-    elemento.style.top.substring(0, elemento.style.top.length - 2),
-  );
-
-  currentHeight += 5;
-  if (currentHeight >= MAX_HEIGH+5) {
-    return false;
+function completado(elemento) {
+  if (elemento.textContent === "") {
+    elemento.remove();
+    return true;
   }
-  return true;
+  return false;
+}
+
+function limpiarSpans() {
+  const arraySpans = document.getElementsByTagName("span");
+  for (let index = 0; index < arraySpans.length; index++) {
+    if (!(arraySpans[index].id === "idVidas")) {
+      arraySpans[index].remove();
+    }
+  }
 }
